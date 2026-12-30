@@ -40,6 +40,17 @@ The LAB11 collections cover health/documentation, authentication, products, cate
 - Laravel: Swagger UI at `/docs`.
 - Spring: OpenAPI JSON at `/v3/api-docs` and Swagger UI at `/swagger-ui.html`.
 
+## First-use workflow
+
+1. Choose one API and prepare its database credentials.
+2. Set secrets and environment-specific values; do not reuse the development credentials in a shared environment.
+3. Start the selected service, then call its health endpoint.
+4. Import the matching Postman collection and environment.
+5. Run registration or the documented development login, then use the returned token for protected requests.
+6. Check the OpenAPI endpoint before integrating a client so request and response shapes match the selected implementation.
+
+The three APIs intentionally share the same high-level resources, but they do not have identical response envelopes or pagination conventions. Use the README inside the selected project as the source of truth.
+
 ## Authentication and benchmark mode
 
 The APIs use JWT-based authentication in Express and Spring, and Sanctum tokens in Laravel. Administrative operations require the appropriate role or ability unless benchmark mode is enabled. Benchmark mode is controlled by `BENCHMARK_MODE` and is intended for controlled performance measurements; it changes protection for product write endpoints.
@@ -49,4 +60,14 @@ The Postman collections contain example development credentials. Replace them be
 ## Running the stack
 
 The repository includes Docker Compose definitions for the three APIs, MySQL, and observability services. Review the environment variables in `docker-compose.yml` and each project’s configuration before starting anything. No runtime or verification commands are part of this documentation change.
+
+## Quality checks
+
+Each project keeps its validation tooling close to its source:
+
+- Express: `npm test`, `npm run lint`, and `npm run test:coverage`.
+- Laravel: `composer test` and Laravel Pint through the Composer development dependencies.
+- Spring: Maven tests through `./mvnw test` or `mvn test`.
+
+Run checks from the relevant project directory and review the project README first. Tests use isolated test databases or mocked persistence where configured; they should not be pointed at a shared or production database.
 
