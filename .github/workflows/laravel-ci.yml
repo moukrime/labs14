@@ -66,7 +66,7 @@ jobs:
           tools: composer:v2
 
       - name: Mettre en cache les dépendances Composer
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: laravel-api/vendor
           key: ${{ runner.os }}-composer-${{ hashFiles('laravel-api/composer.lock') }}
